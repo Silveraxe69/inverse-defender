@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inverse Defender</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="menu-screen">
+        <h1>INVERSE DEFENDER</h1>
+        <button onclick="startGame()">Start Game</button>
+        <button onclick="openSettings()">Settings</button>
+        <button onclick="showInstructions()">How to Play</button>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pauseScreen" class="menu-screen hidden">
+        <h2>Paused</h2>
+        <button onclick="resumeGame()">Resume</button>
+        <button onclick="restartGame()">Restart</button>
+        <button onclick="openSettings()">Settings</button>
+        <button onclick="returnToMenu()">Main Menu</button>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="menu-screen hidden">
+        <h2>Game Over</h2>
+        <p>Score: <span id="finalScore"></span></p>
+        <p>High Score: <span id="highScoreDisplay"></span></p>
+        <button onclick="restartGame()">Play Again</button>
+        <button onclick="returnToMenu()">Main Menu</button>
+    </div>
+
+    <!-- Settings Menu -->
+    <div id="settingsScreen" class="menu-screen hidden">
+        <h2>Settings</h2>
+        <label>
+            Music:
+            <input type="checkbox" id="musicToggle" checked onchange="toggleMusic()">
+        </label>
+        <label>
+            Sound Effects:
+            <input type="checkbox" id="soundToggle" checked onchange="toggleSound()">
+        </label>
+        <button onclick="closeSettings()">Back</button>
+    </div>
+
+    <!-- Game UI -->
+    <div id="ui" class="hidden">
+        <div id="score">Score: 0</div>
+        <div id="lives">Lives: 5</div>
+        <div id="powerup">Power-up: None</div>
+        <button id="pauseBtn" onclick="pauseGame()">⏸</button>
+    </div>
+
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
